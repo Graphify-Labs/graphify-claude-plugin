@@ -10,7 +10,7 @@ Submit a plugin bundle only. Graphify already has a live Claude connector at htt
 | --- | --- |
 | What would you like to submit? | Plugin bundle |
 | Repository | `https://github.com/Graphify-Labs/graphify-claude-plugin` |
-| Plugin path | Leave empty. `.claude-plugin/plugin.json` is at the repository root |
+| Plugin path | `plugins/graphify`. The plugin lives in that folder: `plugins/graphify/.claude-plugin/plugin.json` is its manifest. Do not leave this empty, because the repository root no longer holds the plugin |
 | Branch or tag | Leave empty until this work is on the default branch, so the directory follows `main`. Do not point the directory at `claude-plugin-setup` once `main` is the branch you want it to keep reading |
 | Validate | Run Validate in the portal on the commit you will submit, fix every blocking finding, and validate again. A validation result applies to one commit |
 
@@ -36,7 +36,7 @@ The portal reads the public listing from `plugin.json` and `README.md`. Do not t
 | Support contact | safi@graphify.com | Use this on the form. `plugin.json` `supportUrl` is https://graphify.com/contact |
 | Privacy URL | https://graphify.com/privacy | `plugin.json` `privacyPolicyUrl` |
 | Terms URL | https://graphify.com/terms | `plugin.json` `termsOfServiceUrl` |
-| Logo | `plugins/graphify/assets/logo.png` | `plugin.json` `icon` is `./assets/logo.png`. PNG, 400 by 400, the same file as the Cursor plugin logo |
+| Logo | `plugins/graphify/assets/logo.png` | `plugin.json` `icon` is `./assets/logo.png`. Square PNG, 1024 by 1024, the Graphify mark in white on the brand green. The directory asks for a square PNG or JPEG, 512 to 2048 px on each side, under 2 MB. The directory imports the icon from the repository only once, at the first save or submission, so for a plugin that is already listed, change the icon on the plugin's Listing tab in the developer portal |
 
 ## Data handling
 

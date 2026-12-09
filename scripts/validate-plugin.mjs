@@ -94,7 +94,58 @@ if (plugin) {
     const logo = path.join(root, PLUGIN_DIR, "assets/logo.png");
     if (!existsSync(logo) || !statSync(logo).isFile()) {
       fail("assets/logo.png is missing");
+    } else {
+      checkIcon(logo);
     }
+  }
+}
+
+// The plugin directory asks for a square PNG or JPEG icon, 512 to 2048 px on
+// each side, under 2 MB. SVG and WebP are not accepted.
+function readImageSize(buffer) {
+  const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  if (buffer.length >= 24 && buffer.subarray(0, 8).equals(pngSignature)) {
+    return { format: "png", width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+  }
+  if (buffer.length >= 4 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
+    let offset = 2;
+    while (offset + 9 < buffer.length) {
+      if (buffer[offset] !== 0xff) {
+        offset += 1;
+        continue;
+      }
+      const marker = buffer[offset + 1];
+      if (marker === 0xff) {
+        offset += 1;
+        continue;
+      }
+      const isSizeMarker =
+        marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;
+      if (isSizeMarker) {
+        return { format: "jpeg", height: buffer.readUInt16BE(offset + 5), width: buffer.readUInt16BE(offset + 7) };
+      }
+      offset += 2 + buffer.readUInt16BE(offset + 2);
+    }
+    return { format: "jpeg", width: 0, height: 0 };
+  }
+  return null;
+}
+
+function checkIcon(file) {
+  const buffer = readFileSync(file);
+  const size = readImageSize(buffer);
+  if (!size) {
+    fail("assets/logo.png must be a PNG or JPEG image");
+    return;
+  }
+  if (buffer.length >= 2 * 1024 * 1024) {
+    fail("assets/logo.png must be under 2 MB");
+  }
+  if (size.width !== size.height) {
+    fail(`assets/logo.png must be square, but it is ${size.width} by ${size.height}`);
+  }
+  if (size.width < 512 || size.width > 2048) {
+    fail(`assets/logo.png must be 512 to 2048 px on each side, but it is ${size.width} by ${size.height}`);
   }
 }
 
