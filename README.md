@@ -47,7 +47,7 @@ This repository is the Claude Code plugin only.
 2. Install the plugin as above.
 3. When Claude Code asks you to sign in to Graphify, finish the browser prompt and return. Nothing needs to be pasted into this repo; sign-in happens in the browser. You may need to sign in again when a session expires.
 
-Ask Claude to list your Graphify workspaces and repositories, then name the repository you want. Confirm before it changes workspace. `set_workspace` can change the workspace selected for later sessions.
+Name the repository you want as `owner/name`, or ask Claude to list your Graphify repositories if you do not know it. Confirm before it changes workspace. `set_workspace` can change the workspace selected for later sessions.
 
 For example: "Using Graphify, find where authentication is implemented in `my-repository` and cite the files." Other useful requests are "Who calls this symbol?" and "Which linked tests should I look at before changing this function?"
 
@@ -57,15 +57,15 @@ The connected server is the authority for tool names, inputs, and approval annot
 
 | Tools | What they do |
 | --- | --- |
-| `list_workspaces`, `list_repositories` | Show workspaces and indexed repositories you can query. |
+| `list_workspaces`, `list_repositories` | Show workspaces and the indexed repositories and Google Drive folders you can query. |
 | `set_workspace` | Select the active workspace. This also updates the account default. |
 | `query_graph`, `graphify_find`, `graphify_node`, `graphify_rank_files` | Search indexed code and inspect symbols. |
-| `graphify_callers`, `graphify_callees`, `graphify_trace` | Follow directed call relationships. |
-| `shortest_path` | Find a connecting path that need not be a directed call chain. |
+| `search`, `fetch` | Search across indexed repositories and Drive folders, then read one result. |
+| `graphify_callers`, `graphify_trace` | Follow call relationships. |
 | `graphify_file_neighbors`, `graphify_imports_exports` | Show file dependencies. |
-| `graphify_impact`, `impact_and_risk`, `graphify_tests_for` | Explore potential change impact and linked tests. They do not run tests. |
-| `graphify_expand`, `graphify_find_seeds`, `graphify_references`, `graphify_render_subgraph`, `graph_stats` | Additional graph exploration and index summary tools, when the server exposes them. Read each live schema before calling. |
-| `recall`, `memories_about` | Retrieve saved repository context. |
+| `graphify_impact`, `graphify_tests_for` | Explore potential change impact and linked tests. They do not run tests. |
+| `graphify_patterns`, `graph_stats`, `graphify_help` | Find reusable code, summarise the index, and get setup or plan help, when the server exposes them. |
+| `recall` | Retrieve saved repository context. |
 | `remember` | Save a repository note when you ask. The result may need review. |
 
 Symbol lookup can return a semantic suggestion when the exact name is missing. Treat that as a suggestion and check the file. An empty caller list means the index returned no callers. It is not proof that a function is unused.
