@@ -11,24 +11,24 @@ Inspect the connected server's current tool schemas and follow their required in
 
 ## What is indexed
 
-A workspace can hold code repositories and connected Google Drive folders. For questions about the user's own documents and spreadsheets in those folders, use Graphify's `search` and `query_graph` too, not only code tools.
+A workspace can hold code repositories and connected Google Drive folders. For questions about the user's own documents and spreadsheets in those folders, use Graphify's `query_graph` with that folder as `repository_id`, not only code tools.
 
 ## Scope
 
 Pass `repository_id` as `owner/name` directly. In a git checkout, take it from the remote (`git remote get-url origin`). A bare repository name or the remote URL also works. Do not list repositories just to look up an id you already know.
 
-Call `list_repositories` only when you do not know the repository. If the tool takes a `query`, filter by name instead of listing everything. Never invent ids or silently choose a different repository. If the server answers that a repository is unknown and suggests a close name, confirm it with the user when it is not an obvious match.
+Call `list_repositories` only when you do not know the repository. Never invent ids or silently choose a different repository. If the server answers that a repository is unknown, pick the right one from the names it lists, or list repositories and ask the user when none clearly fits.
 
-Omit `repository_id` only when the connection is already bound to one repository, or when the workspace has exactly one repository the user can query. To look across every repository and Drive folder at once, use `search` without a repository; read what it reports as searched and skipped before saying nothing was found.
+Omit `repository_id` only when the connection is already bound to one repository, or when the workspace has exactly one repository the user can query. `search` without a repository checks only a few repositories and does not say which. Pass `repository_id` to be sure, and do not treat an empty result as "not found" across the workspace.
 
 `set_workspace` selects a workspace by the handle from `list_workspaces`, not by display name. If a workspace change is needed, explain that `set_workspace` also changes the account's default workspace and obtain the user's agreement before calling it.
 
-If sign in or indexing is unavailable, call `setup_status` or `graphify_help` to find out why, explain the limitation, and use local code inspection where appropriate.
+If sign in or indexing is unavailable, call `graphify_help` (or `setup_status`, when the server exposes it) to find out why, explain the limitation, and use local code inspection where appropriate.
 
 ## Which tool
 
 - Use `query_graph` for "how does this work" questions, `graphify_find` to find where a symbol is defined, and `graphify_node` to inspect one symbol and its neighbours. `query_graph` can take `skeleton: true` when signatures are enough. `graphify_rank_files` ranks files for a question and returns paths, not bodies; follow it with `query_graph` or `graphify_node`.
-- Use `search` for a keyword across indexed sources, and `fetch` to read one result it returned.
+- `search` matches symbol names, like `graphify_find`, and `fetch` returns the body of a symbol it found. Neither is a full-text search across documents or Drive files.
 - Use `graphify_callers` for who calls a symbol and `graphify_trace` for a call path between two symbols. `strict_calls: true` (the default on `graphify_callers`) uses resolved call edges only.
 - Use `graphify_file_neighbors` and `graphify_imports_exports` to map file dependencies.
 - Use `graphify_impact` for graph-based change analysis (`include_risk: true` ranks connected code by test links) and `graphify_tests_for` to locate linked tests. These do not run tests or prove runtime behaviour or complete test coverage.

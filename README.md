@@ -60,7 +60,7 @@ The connected server is the authority for tool names, inputs, and approval annot
 | `list_workspaces`, `list_repositories` | Show workspaces and the indexed repositories and Google Drive folders you can query. |
 | `set_workspace` | Select the active workspace. This also updates the account default. |
 | `query_graph`, `graphify_find`, `graphify_node`, `graphify_rank_files` | Search indexed code and inspect symbols. |
-| `search`, `fetch` | Search across indexed repositories and Drive folders, then read one result. |
+| `search`, `fetch` | Find symbols by name, then read one symbol's body. |
 | `graphify_callers`, `graphify_trace` | Follow call relationships. |
 | `graphify_file_neighbors`, `graphify_imports_exports` | Show file dependencies. |
 | `graphify_impact`, `graphify_tests_for` | Explore potential change impact and linked tests. They do not run tests. |
