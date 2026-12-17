@@ -1,6 +1,6 @@
 # Directory submission
 
-Prepared on 2026-11-25 for Graphify plugin 0.1.2. This is the completed copy for the form at https://claude.ai/directory/manage. It is not an approval and not a public listing. Do not submit until Fahad says to submit.
+Prepared on 2026-11-25 for Graphify plugin 0.1.3. This is the completed copy for the form at https://claude.ai/directory/manage. It is not an approval and not a public listing. Do not submit until Fahad says to submit.
 
 Submit a plugin bundle only. Graphify already has a live Claude connector at https://claude.com/marketplace/connectors/graphify. Do not open a second connector submission.
 
@@ -24,7 +24,7 @@ The portal reads the public listing from `plugin.json` and `README.md`. Do not t
 | Display name | Graphify | `plugin.json` `displayName` |
 | Short description | Search indexed code, trace dependencies, assess change impact, and retrieve repository memory through Graphify's authenticated MCP server. | `plugin.json` `description` |
 | Long description | The repository README | `README.md`. The directory shows this as the listing description. It is already more than 40 words |
-| Version | `0.1.2` | `plugin.json` `version`. Raise it on every later release |
+| Version | `0.1.3` | `plugin.json` `version`. Raise it on every later release |
 | Author | Graphify Labs | `plugin.json` `author.name` |
 | Author email | safi@graphify.com | `plugin.json` `author.email`. Same address as the live Claude connector listing |
 | Homepage | https://graphify.com | `plugin.json` `homepage` |
