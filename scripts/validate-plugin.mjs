@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { readFileSync, existsSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 
 const root = process.cwd();
@@ -39,6 +40,12 @@ function requireString(object, key, label) {
 }
 
 const PLUGIN_DIR = "plugins/graphify";
+
+// The plugin directory refuses an update that changes, adds or removes only some of
+// its images, so the icon file must stay byte for byte the one in the published
+// version. The directory reads this file as the listing icon only at the first
+// submission; the listing icon is changed on the developer portal's Listing tab.
+const PUBLISHED_ICON_SHA256 = "2620172c69cc4ac293e39f5e61224d4fb622d949c2b95568909a5a4e1bcfd52e";
 const plugin = readJson(`${PLUGIN_DIR}/.claude-plugin/plugin.json`);
 const marketplace = readJson(".claude-plugin/marketplace.json");
 const mcp = readJson(`${PLUGIN_DIR}/.mcp.json`);
@@ -100,8 +107,6 @@ if (plugin) {
   }
 }
 
-// The plugin directory asks for a square PNG or JPEG icon, 512 to 2048 px on
-// each side, under 2 MB. SVG and WebP are not accepted.
 function readImageSize(buffer) {
   const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   if (buffer.length >= 24 && buffer.subarray(0, 8).equals(pngSignature)) {
@@ -144,8 +149,13 @@ function checkIcon(file) {
   if (size.width !== size.height) {
     fail(`assets/logo.png must be square, but it is ${size.width} by ${size.height}`);
   }
-  if (size.width < 512 || size.width > 2048) {
-    fail(`assets/logo.png must be 512 to 2048 px on each side, but it is ${size.width} by ${size.height}`);
+  const digest = createHash("sha256").update(buffer).digest("hex");
+  if (digest !== PUBLISHED_ICON_SHA256) {
+    fail(
+      "assets/logo.png differs from the published icon, and the plugin directory refuses " +
+        "an update that changes an image. Restore it, and change the listing icon on the " +
+        "developer portal's Listing tab instead",
+    );
   }
 }
 

@@ -1,6 +1,6 @@
 # Directory submission
 
-Prepared on 2026-11-25 for Graphify plugin 0.1.3. This is the completed copy for the form at https://claude.ai/directory/manage. It is not an approval and not a public listing. Do not submit until Fahad says to submit.
+Prepared on 2026-11-25 for Graphify plugin 0.1.4. This is the completed copy for the form at https://claude.ai/directory/manage. It is not an approval and not a public listing. Do not submit until Fahad says to submit.
 
 Submit a plugin bundle only. Graphify already has a live Claude connector at https://claude.com/marketplace/connectors/graphify. Do not open a second connector submission.
 
@@ -24,7 +24,7 @@ The portal reads the public listing from `plugin.json` and `README.md`. Do not t
 | Display name | Graphify | `plugin.json` `displayName` |
 | Short description | Search indexed code, trace dependencies, assess change impact, and retrieve repository memory through Graphify's authenticated MCP server. | `plugin.json` `description` |
 | Long description | The repository README | `README.md`. The directory shows this as the listing description. It is already more than 40 words |
-| Version | `0.1.3` | `plugin.json` `version`. Raise it on every later release |
+| Version | `0.1.4` | `plugin.json` `version`. Raise it on every later release |
 | Author | Graphify Labs | `plugin.json` `author.name` |
 | Author email | safi@graphify.com | `plugin.json` `author.email`. Same address as the live Claude connector listing |
 | Homepage | https://graphify.com | `plugin.json` `homepage` |
@@ -36,7 +36,7 @@ The portal reads the public listing from `plugin.json` and `README.md`. Do not t
 | Support contact | safi@graphify.com | Use this on the form. `plugin.json` `supportUrl` is https://graphify.com/contact |
 | Privacy URL | https://graphify.com/privacy | `plugin.json` `privacyPolicyUrl` |
 | Terms URL | https://graphify.com/terms | `plugin.json` `termsOfServiceUrl` |
-| Logo | `plugins/graphify/assets/logo.png` | `plugin.json` `icon` is `./assets/logo.png`. Square PNG, 1024 by 1024, the Graphify mark in white on the brand green. The directory asks for a square PNG or JPEG, 512 to 2048 px on each side, under 2 MB. The directory imports the icon from the repository only once, at the first save or submission, so for a plugin that is already listed, change the icon on the plugin's Listing tab in the developer portal |
+| Logo | `plugins/graphify/assets/logo.png` | `plugin.json` `icon` is `./assets/logo.png`. Square PNG, 400 by 400, the Graphify mark, byte for byte the icon of the published version. The directory refuses an update that changes an image, so this file must not change; `scripts/validate-plugin.mjs` checks its hash. The directory imports the icon from the repository only once, at the first save or submission, so for a plugin that is already listed, change the icon on the plugin's Listing tab in the developer portal |
 
 ## Data handling
 
