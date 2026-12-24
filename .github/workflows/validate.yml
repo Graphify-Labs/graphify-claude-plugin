@@ -19,6 +19,8 @@ jobs:
           node-version: "22"
       - name: Check plugin JSON and layout
         run: node scripts/validate-plugin.mjs
+      - name: Test the prompt context hook
+        run: node --test "tests/**/*.test.mjs"
       - name: Install Claude Code CLI
         run: npm install -g @anthropic-ai/claude-code@2.1.326
       - name: Validate the plugin

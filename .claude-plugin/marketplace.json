@@ -1,7 +1,7 @@
 {
   "name": "graphify",
   "description": "Graphify plugins for Claude Code, connecting to Graphify's authenticated MCP server.",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "owner": {
     "name": "Graphify Labs",
     "email": "safi@graphify.com",
