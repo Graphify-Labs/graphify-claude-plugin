@@ -61,6 +61,7 @@ const allowedPluginFields = new Set([
   "keywords",
   "icon",
   "privacyPolicyUrl",
+  "network",
 ]);
 
 if (plugin) {
@@ -94,6 +95,15 @@ if (plugin) {
     if (value && !value.startsWith("https://")) {
       fail(`plugin.json ${urlField} must be an https URL`);
     }
+  }
+  const hosts = plugin.network && plugin.network.hosts;
+  if (
+    !plugin.network ||
+    Object.keys(plugin.network).join(",") !== "hosts" ||
+    !Array.isArray(hosts) ||
+    hosts.join(",") !== "api.graphify.com"
+  ) {
+    fail('plugin.json network.hosts must be exactly ["api.graphify.com"], the one host the MCP server and the hook reach');
   }
   if (plugin.icon !== "./assets/logo.png") {
     fail('plugin.json icon must be "./assets/logo.png"');
@@ -226,6 +236,32 @@ if (!existsSync(skillPath)) {
   }
 }
 
+// The one hook: the opt-in prompt context hook. The plugin directory allows hooks only
+// when the README discloses them, so its shape and its disclosure are checked together.
+const HOOK_COMMAND =
+  '[ -n "$GRAPHIFY_PROMPT_CONTEXT" ] || exit 0; command -v node >/dev/null 2>&1 || exit 0; ' +
+  'node "${CLAUDE_PLUGIN_ROOT}/hooks/prompt-context.mjs" || exit 0';
+const hooks = readJson(`${PLUGIN_DIR}/hooks/hooks.json`);
+if (hooks) {
+  const events = hooks.hooks && typeof hooks.hooks === "object" ? Object.keys(hooks.hooks) : [];
+  if (events.join(",") !== "UserPromptSubmit") {
+    fail("hooks/hooks.json must register only the UserPromptSubmit hook");
+  } else {
+    const groups = hooks.hooks.UserPromptSubmit;
+    const entries = Array.isArray(groups) && groups.length === 1 ? groups[0].hooks : null;
+    const hook = Array.isArray(entries) && entries.length === 1 ? entries[0] : null;
+    if (!hook || hook.type !== "command" || hook.command !== HOOK_COMMAND) {
+      fail("hooks/hooks.json must run only hooks/prompt-context.mjs, skip it when GRAPHIFY_PROMPT_CONTEXT is unset, and exit 0 when node is missing or fails");
+    }
+    if (!hook || !Number.isInteger(hook.timeout) || hook.timeout < 1 || hook.timeout > 10) {
+      fail("hooks/hooks.json timeout must be an integer from 1 to 10 seconds");
+    }
+  }
+  for (const file of ["hooks/prompt-context.mjs", "hooks/lib/hook.mjs"]) {
+    if (!existsSync(path.join(root, PLUGIN_DIR, file))) fail(`${file} is missing`);
+  }
+}
+
 const readmePath = path.join(root, "README.md");
 if (!existsSync(readmePath)) {
   fail("README.md is missing");
@@ -235,6 +271,24 @@ if (!existsSync(readmePath)) {
   const words = prose.split(/\s+/).filter(Boolean);
   if (words.length < 40) {
     fail("README.md must contain at least 40 words outside code blocks");
+  }
+  if (hooks) {
+    const disclosure = [
+      "## Prompt context (optional hook)",
+      "UserPromptSubmit",
+      "off by default",
+      "### Turn it on",
+      "### Turn it off",
+      "### What it sends",
+      "GRAPHIFY_PROMPT_CONTEXT",
+      "GRAPHIFY_API_TOKEN",
+      "https://api.graphify.com/mcp",
+    ];
+    for (const phrase of disclosure) {
+      if (!readme.includes(phrase)) {
+        fail(`README.md must disclose the prompt context hook: "${phrase}" is missing`);
+      }
+    }
   }
 }
 
