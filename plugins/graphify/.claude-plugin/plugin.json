@@ -1,6 +1,6 @@
 {
   "name": "graphify",
-  "version": "0.2.0",
+  "version": "0.1.4",
   "description": "Search indexed code, trace dependencies, assess change impact, and retrieve repository memory through Graphify's authenticated MCP server.",
   "author": {
     "name": "Graphify Labs",
@@ -19,8 +19,5 @@
     "symbols"
   ],
   "icon": "./assets/logo.png",
-  "privacyPolicyUrl": "https://graphify.com/privacy",
-  "network": {
-    "hosts": ["api.graphify.com"]
-  }
+  "privacyPolicyUrl": "https://graphify.com/privacy"
 }

@@ -1,6 +1,6 @@
 # Directory submission
 
-Prepared on 2026-11-25 for Graphify plugin 0.1.4. Updated on 2026-12-24 for 0.2.0, which adds the optional prompt context hook (off by default). This is the completed copy for the form at https://claude.ai/directory/manage. It is not an approval and not a public listing. Do not submit until Fahad says to submit.
+Prepared on 2026-11-25 for Graphify plugin 0.1.4. This is the completed copy for the form at https://claude.ai/directory/manage. It is not an approval and not a public listing. Do not submit until Fahad says to submit.
 
 Submit a plugin bundle only. Graphify already has a live Claude connector at https://claude.com/marketplace/connectors/graphify. Do not open a second connector submission.
 
@@ -24,7 +24,7 @@ The portal reads the public listing from `plugin.json` and `README.md`. Do not t
 | Display name | Graphify | `plugin.json` `displayName` |
 | Short description | Search indexed code, trace dependencies, assess change impact, and retrieve repository memory through Graphify's authenticated MCP server. | `plugin.json` `description` |
 | Long description | The repository README | `README.md`. The directory shows this as the listing description. It is already more than 40 words |
-| Version | `0.2.0` | `plugin.json` `version`. Raise it on every later release |
+| Version | `0.1.4` | `plugin.json` `version`. Raise it on every later release |
 | Author | Graphify Labs | `plugin.json` `author.name` |
 | Author email | safi@graphify.com | `plugin.json` `author.email`. Same address as the live Claude connector listing |
 | Homepage | https://graphify.com | `plugin.json` `homepage` |
@@ -42,9 +42,9 @@ The portal reads the public listing from `plugin.json` and `README.md`. Do not t
 
 | Question | Final answer |
 | --- | --- |
-| Does the plugin read or store personal data? | The plugin files do not collect or store data. Queries and repository identifiers are sent to `https://api.graphify.com/mcp` for the signed in account. `remember` can store a note in that Graphify workspace. When trail capture is enabled, some search tools may save query context as repository memory. The optional prompt context hook is off by default. Only when the user turns it on (`GRAPHIFY_PROMPT_CONTEXT=1` plus their own Graphify workspace API token) and a prompt names code identifiers, it sends up to four identifiers, up to four repository-relative file paths named in the prompt, and the repository `owner/name` from the `origin` remote to the same endpoint. It never sends the prompt text or file contents, and it writes nothing to disk. The README section "Prompt context (optional hook)" discloses this |
-| Does it send data to services other than its declared connectors? | No. The only server this plugin declares is `https://api.graphify.com/mcp`, and the optional hook calls that same server. A user can point the hook at another https Graphify endpoint with `GRAPHIFY_MCP_URL`; nothing else is contacted. Processing by Graphify's subprocessors is described in the privacy policy |
-| How long does it keep data? | The plugin itself, including the optional hook, does not store data. Queries go to Graphify's hosted MCP server. Account information is kept while the account is active. Ingested content is kept until the user deletes it or closes the account, then is deleted from active systems within 30 days and from backups within 7 days after that. Operational logs and usage telemetry are kept for up to 12 months. Self-hosted retention is controlled by the customer's own infrastructure. This follows the Data retention section of https://graphify.com/privacy (last updated November 2026): "We keep account information while your account is active and as needed to provide the service. Content you ingest is retained until you delete it or close your account. After that, it is deleted from active systems, usually within a few days and always within 30 days, and removed from backups within 7 days after that. Operational logs and usage telemetry are kept for up to 12 months. On self-hosted deployments, retention is governed entirely by your own infrastructure." |
+| Does the plugin read or store personal data? | The plugin files do not collect data. Queries and repository identifiers are sent to `https://api.graphify.com/mcp` for the signed in account. `remember` can store a note in that Graphify workspace. When trail capture is enabled, some search tools may save query context as repository memory |
+| Does it send data to services other than its declared connectors? | No. The only server this plugin declares is `https://api.graphify.com/mcp`. Processing by Graphify's subprocessors is described in the privacy policy |
+| How long does it keep data? | The plugin itself does not store data. Queries go to Graphify's hosted MCP server. Account information is kept while the account is active. Ingested content is kept until the user deletes it or closes the account, then is deleted from active systems within 30 days and from backups within 7 days after that. Operational logs and usage telemetry are kept for up to 12 months. Self-hosted retention is controlled by the customer's own infrastructure. This follows the Data retention section of https://graphify.com/privacy (last updated November 2026): "We keep account information while your account is active and as needed to provide the service. Content you ingest is retained until you delete it or close your account. After that, it is deleted from active systems, usually within a few days and always within 30 days, and removed from backups within 7 days after that. Operational logs and usage telemetry are kept for up to 12 months. On self-hosted deployments, retention is governed entirely by your own infrastructure." |
 | Is it intended for people under 18? | Yes. People under 18 are allowed to use Graphify. (Fahad, 25 Nov 2026: "Under 18 is allowed.") |
 
 ## Compliance
@@ -72,11 +72,7 @@ Marketplace name in `.claude-plugin/marketplace.json` is `graphify`. After the m
 
 ## Commands and hooks
 
-No extra slash command is included. The skill at `skills/graphify/SKILL.md` is also invocable as `/graphify:graphify`, and the remote server supplies the tools.
-
-One hook is included: `hooks/hooks.json` registers a `UserPromptSubmit` command hook that runs `hooks/prompt-context.mjs` with Node.js. It is off by default and exits at once, reading nothing and sending nothing, unless the user sets `GRAPHIFY_PROMPT_CONTEXT=1` and `GRAPHIFY_API_TOKEN` to their own Graphify workspace API token. When on, it looks up code identifiers the prompt names with `graphify_explore` and attaches the facts it finds as `additionalContext` in a `<graphify-context>` block: definitions, callers, references, type relations, source lines, and the index commit compared with the checkout's `HEAD`. The block contains no directives and does not steer Claude toward or away from any tool, and it never calls a list complete. It fails open: on any error, timeout (2.5 seconds by default, 10 seconds hard limit in `hooks.json`), missing sign-in or unindexed repository it exits 0 with no output, and it never exits 2, so it cannot block a prompt. The README section "Prompt context (optional hook)" discloses what it sends and how to turn it on and off, as the plugin directory requires for hooks.
-
-The hook is Claude Code only. The Codex plugin (`Graphify-Labs/graphify-codex-plugin`) does not include it, because OpenAI requires lifecycle hooks to be removed before a public Codex directory submission.
+No extra slash command and no hook is included. The skill at `skills/graphify/SKILL.md` is also invocable as `/graphify:graphify`, and the remote server supplies the tools.
 
 ## MCP connector
 
